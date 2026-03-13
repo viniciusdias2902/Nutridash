@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Adicionar Refeição</title>
+
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: #f3f4f6;
+      }
+
+      .modal-container {
+        width: 100%;
+        max-width: 1100px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="modal modal-open">
+      <div class="modal-box max-w-6xl">
+        <!-- HEADER -->
+
+        <h2 class="text-3xl font-semibold mb-6">Adicionar Refeição</h2>
+
+        <!-- MACROS -->
+
+        <div
+          class="stats stats-vertical lg:stats-horizontal shadow w-full mb-8 bg-base-100"
+        >
+          <div class="stat text-center">
+            <div class="stat-title">Carboidratos</div>
+            <div class="stat-value text-3xl">0 g</div>
+          </div>
+
+          <div class="stat text-center">
+            <div class="stat-title">Proteínas</div>
+            <div class="stat-value text-3xl">0 g</div>
+          </div>
+
+          <div class="stat text-center">
+            <div class="stat-title">Gordura</div>
+            <div class="stat-value text-3xl">0 g</div>
+          </div>
+
+          <div class="stat text-center bg-neutral text-neutral-content">
+            <div class="stat-title text-neutral-content/70">Calorias</div>
+            <div class="stat-value text-3xl">0 kcal</div>
+            <div class="stat-desc text-neutral-content/70">Nesta refeição</div>
+          </div>
+        </div>
+
+        <!-- METADADOS DA REFEIÇÃO -->
+
+        <div class="grid lg:grid-cols-3 gap-4 mb-8">
+          <div class="form-control lg:col-span-1">
+            <label class="label">
+              <span class="label-text">Descrição</span>
+            </label>
+            <input
+              type="text"
+              placeholder="Ex: almoço pós treino"
+              class="input input-bordered w-full"
+            />
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Categoria</span>
+            </label>
+            <select class="select select-bordered w-full">
+              <option disabled selected>Selecione categoria</option>
+              <option>Café da manhã</option>
+              <option>Almoço</option>
+              <option>Lanche</option>
+              <option>Jantar</option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text">Data e horário</span>
+            </label>
+            <input type="datetime-local" class="input input-bordered w-full" />
+          </div>
+        </div>
+
+        <!-- ITENS -->
+
+        <div class="mb-4">
+          <h3 class="text-lg font-semibold mb-4">Itens da Refeição</h3>
+
+          <div class="grid lg:grid-cols-[1fr_150px_120px] gap-4 items-end">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Alimento</span>
+              </label>
+              <input
+                type="text"
+                placeholder="Ex: arroz branco"
+                class="input input-bordered w-full"
+              />
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Gramas</span>
+              </label>
+              <input
+                type="number"
+                placeholder="100"
+                class="input input-bordered w-full"
+              />
+            </div>
+
+            <button class="btn btn-neutral btn-outline h-[48px]">
+              Adicionar
+            </button>
+          </div>
+        </div>
+
+        <!-- LISTA DE ITENS -->
+
+        <div class="overflow-x-auto mb-6">
+          <table class="table table-zebra">
+            <thead>
+              <tr>
+                <th>Alimento</th>
+                <th>Quantidade</th>
+                <th>Calorias</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>Arroz branco</td>
+                <td>100 g</td>
+                <td>
+                  <div class="badge badge-outline badge-neutral">130 kcal</div>
+                </td>
+                <td>
+                  <button class="btn btn-ghost btn-xs">remover</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Peito de frango</td>
+                <td>120 g</td>
+                <td>
+                  <div class="badge badge-outline badge-neutral">198 kcal</div>
+                </td>
+                <td>
+                  <button class="btn btn-ghost btn-xs">remover</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="modal-action">
+          <button class="btn btn-ghost">Cancelar</button>
+
+          <button class="btn btn-neutral">Salvar refeição</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

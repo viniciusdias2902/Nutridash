@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard de Nutrição</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+      .dashboard-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .cards-grid {
+          grid-template-columns: 1fr 2fr;
+        }
+      }
+
+      .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 1rem;
+      }
+    </style>
+  </head>
+
+  <body class="bg-base-200 text-base-content min-h-screen">
+    <div class="drawer lg:drawer-open">
+      <input id="main-drawer" type="checkbox" class="drawer-toggle" />
+
+      <!-- MAIN CONTENT -->
+
+      <div class="drawer-content flex flex-col items-center p-4 lg:p-8 w-full">
+        <div class="dashboard-container mb-8">
+          <!-- HEADER -->
+
+          <div class="flex items-center gap-3">
+            <div class="flex-none lg:hidden">
+              <label
+                for="main-drawer"
+                class="btn btn-square btn-ghost drawer-button"
+              >
+                <i class="ph ph-list text-2xl"></i>
+              </label>
+            </div>
+
+            <div class="avatar shrink-0">
+              <div class="w-10 lg:w-16 rounded-full border border-base-300">
+                <img
+                  src="https://i.pinimg.com/736x/f6/aa/24/f6aa2407d3ca6532e0304d6cd0e9291d.jpg"
+                />
+              </div>
+            </div>
+
+            <h1 class="text-xl lg:text-4xl font-bold tracking-tight">
+              Bem vindo, Pedro Lucas!
+            </h1>
+          </div>
+
+          <!-- STATS -->
+
+          <div
+            class="stats stats-vertical lg:stats-horizontal shadow-sm w-full bg-base-100"
+          >
+            <div class="stat text-center lg:border-r border-base-200">
+              <div class="stat-value text-4xl mb-1">
+                0
+                <span class="text-xl font-normal text-base-content/60">g</span>
+              </div>
+              <div class="stat-title font-semibold mt-1">Carboidratos</div>
+            </div>
+
+            <div class="stat text-center lg:border-r border-base-200">
+              <div class="stat-value text-4xl mb-1">
+                0
+                <span class="text-xl font-normal text-base-content/60">g</span>
+              </div>
+              <div class="stat-title font-semibold mt-1">Proteínas</div>
+            </div>
+
+            <div class="stat text-center lg:border-r border-base-200">
+              <div class="stat-value text-4xl mb-1">
+                0
+                <span class="text-xl font-normal text-base-content/60">g</span>
+              </div>
+              <div class="stat-title font-semibold mt-1">Gordura</div>
+            </div>
+
+            <div
+              class="stat text-center bg-neutral text-neutral-content border-none shadow-md"
+            >
+              <div class="stat-value text-4xl mb-1">
+                0 <span class="text-xl font-normal opacity-70">/ 2100</span>
+              </div>
+              <div
+                class="stat-title font-semibold mt-1 text-neutral-content/80"
+              >
+                Calorias / Meta Diária
+              </div>
+              <div class="stat-desc font-medium text-neutral-content/60">
+                kcal
+              </div>
+            </div>
+          </div>
+
+          <!-- CARDS -->
+
+          <div class="cards-grid">
+            <div class="card bg-base-100 shadow-sm">
+              <div
+                class="card-body justify-center items-center text-center py-10"
+              >
+                <h2 class="card-title text-base-content/70 text-sm mb-2">
+                  Total de Refeições
+                </h2>
+
+                <div class="text-6xl font-black">125</div>
+
+                <div class="text-sm font-medium text-base-content/50 mt-2">
+                  4 neste mês / 0 hoje
+                </div>
+              </div>
+            </div>
+
+            <div class="card bg-base-100 shadow-sm">
+              <div class="card-body">
+                <h2 class="card-title text-base-content/80 text-sm mb-4">
+                  Incluir refeição
+                </h2>
+
+                <div class="actions-grid h-full">
+                  <button
+                    class="btn btn-neutral btn-outline flex flex-col items-center justify-center gap-2 h-auto py-4"
+                  >
+                    <i class="ph ph-coffee text-2xl"></i>
+                    <span class="text-xs font-medium">Café da Manhã</span>
+                  </button>
+
+                  <button
+                    class="btn btn-neutral btn-outline flex flex-col items-center justify-center gap-2 h-auto py-4"
+                  >
+                    <i class="ph ph-hamburger text-2xl"></i>
+                    <span class="text-xs font-medium">Lanche</span>
+                  </button>
+
+                  <button
+                    class="btn btn-neutral btn-outline flex flex-col items-center justify-center gap-2 h-auto py-4"
+                  >
+                    <i class="ph ph-bowl-food text-2xl"></i>
+                    <span class="text-xs font-medium">Almoço</span>
+                  </button>
+
+                  <button
+                    class="btn btn-neutral btn-outline flex flex-col items-center justify-center gap-2 h-auto py-4"
+                  >
+                    <i class="ph ph-moon-stars text-2xl"></i>
+                    <span class="text-xs font-medium">Jantar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TABLE -->
+
+          <div class="card bg-base-100 shadow-sm w-full">
+            <div class="overflow-x-auto">
+              <table class="table table-zebra w-full text-base-content">
+                <thead
+                  class="bg-base-200/70 text-base-content/60 uppercase text-xs"
+                >
+                  <tr>
+                    <th class="w-16 text-center">ID</th>
+                    <th>Data</th>
+                    <th>Categoria</th>
+                    <th>Total de Calorias</th>
+                    <th class="text-center">Ação</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr class="hover">
+                    <td class="text-center font-bold text-base-content/60">
+                      1
+                    </td>
+                    <td class="font-medium">01/03/2026</td>
+                    <td class="font-semibold">Café da Manhã</td>
+                    <td>
+                      <div class="badge badge-neutral badge-outline">
+                        200 kcal
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <button class="btn btn-sm btn-ghost btn-square">
+                        <i class="ph ph-dots-three text-xl"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover">
+                    <td class="text-center font-bold text-base-content/60">
+                      2
+                    </td>
+                    <td class="font-medium">01/03/2026</td>
+                    <td class="font-semibold">Almoço</td>
+                    <td>
+                      <div class="badge badge-neutral badge-outline">
+                        650 kcal
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <button class="btn btn-sm btn-ghost btn-square">
+                        <i class="ph ph-dots-three text-xl"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover">
+                    <td class="text-center font-bold text-base-content/60">
+                      3
+                    </td>
+                    <td class="font-medium">01/03/2026</td>
+                    <td class="font-semibold">Lanche</td>
+                    <td>
+                      <div class="badge badge-neutral badge-outline">
+                        180 kcal
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <button class="btn btn-sm btn-ghost btn-square">
+                        <i class="ph ph-dots-three text-xl"></i>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover">
+                    <td class="text-center font-bold text-base-content/60">
+                      4
+                    </td>
+                    <td class="font-medium">01/03/2026</td>
+                    <td class="font-semibold">Jantar</td>
+                    <td>
+                      <div class="badge badge-neutral badge-outline">
+                        520 kcal
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <button class="btn btn-sm btn-ghost btn-square">
+                        <i class="ph ph-dots-three text-xl"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+
+      <div class="drawer-side is-drawer-close:overflow-visible z-50">
+        <label for="main-drawer" class="drawer-overlay"></label>
+
+        <div
+          class="is-drawer-close:w-20 is-drawer-open:w-64 bg-base-100 flex flex-col items-center is-drawer-open:items-start min-h-full border-r border-base-200 transition-all duration-300 shadow-sm"
+        >
+          <div
+            class="flex items-center justify-center w-full h-20 border-b border-base-200 is-drawer-open:justify-start is-drawer-open:px-6"
+          >
+            <i class="ph-fill ph-plant text-3xl"></i>
+
+            <span class="is-drawer-close:hidden ml-3 font-bold text-lg">
+              NutriDash
+            </span>
+          </div>
+
+          <ul class="menu w-full grow pt-4 gap-2">
+            <li>
+              <a class="flex items-center gap-4 px-4 h-12 active">
+                <i class="ph ph-house text-xl"></i>
+                <span class="is-drawer-close:hidden">Início</span>
+              </a>
+            </li>
+
+            <li>
+              <a class="flex items-center gap-4 px-4 h-12">
+                <i class="ph ph-apple-logo text-xl"></i>
+                <span class="is-drawer-close:hidden">Dieta</span>
+              </a>
+            </li>
+
+            <li>
+              <a class="flex items-center gap-4 px-4 h-12">
+                <i class="ph ph-barbell text-xl"></i>
+                <span class="is-drawer-close:hidden">Atividades</span>
+              </a>
+            </li>
+
+            <li>
+              <a class="flex items-center gap-4 px-4 h-12">
+                <i class="ph ph-chart-line-up text-xl"></i>
+                <span class="is-drawer-close:hidden">Progresso</span>
+              </a>
+            </li>
+
+            <li>
+              <a class="flex items-center gap-4 px-4 h-12">
+                <i class="ph ph-gear text-xl"></i>
+                <span class="is-drawer-close:hidden">Configurações</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
