@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="sinutre">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,13 +14,46 @@
     <title>Adicionar Refeição</title>
 
     <style>
+      :root:has(input.theme-controller[value=sinutre]:checked),
+      [data-theme="sinutre"] {
+        color-scheme: light;
+        --color-base-100: oklch(100% 0 0);
+        --color-base-200: oklch(96% 0.005 240);
+        --color-base-300: oklch(92% 0.01 240);
+        --color-base-content: oklch(20% 0.02 240);
+        --color-primary: oklch(52% 0.17 155);
+        --color-primary-content: oklch(98% 0.01 155);
+        --color-secondary: oklch(60% 0.14 160);
+        --color-secondary-content: oklch(98% 0.01 160);
+        --color-accent: oklch(68% 0.16 145);
+        --color-accent-content: oklch(20% 0.03 145);
+        --color-neutral: oklch(30% 0.04 150);
+        --color-neutral-content: oklch(96% 0.01 150);
+        --color-info: oklch(70% 0.15 220);
+        --color-info-content: oklch(98% 0.01 220);
+        --color-success: oklch(65% 0.2 145);
+        --color-success-content: oklch(98% 0.01 145);
+        --color-warning: oklch(80% 0.18 80);
+        --color-warning-content: oklch(20% 0.04 80);
+        --color-error: oklch(60% 0.22 25);
+        --color-error-content: oklch(98% 0.01 25);
+        --radius-selector: 1rem;
+        --radius-field: 0.5rem;
+        --radius-box: 0.5rem;
+        --size-selector: 0.25rem;
+        --size-field: 0.25rem;
+        --border: 1px;
+        --depth: 1;
+        --noise: 0;
+      }
+
       body {
         margin: 0;
         display: flex;
         justify-content: center;
         align-items: center;
         min-height: 100vh;
-        background: #f3f4f6;
+        background: oklch(96% 0.005 240);
       }
 
       .modal-container {
@@ -57,10 +90,10 @@
             <div class="stat-value text-3xl">0 g</div>
           </div>
 
-          <div class="stat text-center bg-neutral text-neutral-content">
-            <div class="stat-title text-neutral-content/70">Calorias</div>
+          <div class="stat text-center bg-primary text-primary-content">
+            <div class="stat-title text-primary-content/70">Calorias</div>
             <div class="stat-value text-3xl">0 kcal</div>
-            <div class="stat-desc text-neutral-content/70">Nesta refeição</div>
+            <div class="stat-desc text-primary-content/70">Nesta refeição</div>
           </div>
         </div>
 
@@ -127,7 +160,7 @@
               />
             </div>
 
-            <button class="btn btn-neutral btn-outline h-[48px]">
+            <button class="btn btn-primary btn-outline h-[48px]">
               Adicionar
             </button>
           </div>
@@ -151,7 +184,7 @@
                 <td>Arroz branco</td>
                 <td>100 g</td>
                 <td>
-                  <div class="badge badge-outline badge-neutral">130 kcal</div>
+                  <div class="badge badge-outline badge-primary">130 kcal</div>
                 </td>
                 <td>
                   <button class="btn btn-ghost btn-xs">remover</button>
@@ -162,7 +195,7 @@
                 <td>Peito de frango</td>
                 <td>120 g</td>
                 <td>
-                  <div class="badge badge-outline badge-neutral">198 kcal</div>
+                  <div class="badge badge-outline badge-primary">198 kcal</div>
                 </td>
                 <td>
                   <button class="btn btn-ghost btn-xs">remover</button>
@@ -177,7 +210,7 @@
         <div class="modal-action">
           <button class="btn btn-ghost">Cancelar</button>
 
-          <button class="btn btn-neutral">Salvar refeição</button>
+          <button class="btn btn-primary">Salvar refeição</button>
         </div>
       </div>
     </div>
